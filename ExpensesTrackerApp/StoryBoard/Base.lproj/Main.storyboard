@@ -3,6 +3,7 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,13 +21,13 @@
                                 <rect key="frame" x="20" y="239" width="353" height="190"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Total Spending" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cfm-a4-AXx">
-                                        <rect key="frame" x="0.0" y="25" width="353" height="20.333333333333329"/>
+                                        <rect key="frame" x="0.0" y="25" width="353" height="19.333333333333329"/>
                                         <fontDescription key="fontDescription" name="HelveticaNeue-Bold" family="Helvetica Neue" pointSize="16"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Rp 1.099.00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="N5v-S5-5AH">
-                                        <rect key="frame" x="0.0" y="57.333333333333314" width="353" height="40.666666666666657"/>
+                                        <rect key="frame" x="0.0" y="56.333333333333314" width="353" height="40.666666666666657"/>
                                         <fontDescription key="fontDescription" name="HelveticaNeue-Medium" family="Helvetica Neue" pointSize="34"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
@@ -34,15 +35,40 @@
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Na7-0C-ncz">
                                         <rect key="frame" x="15" y="120" width="323" height="50"/>
                                         <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="rectangle.and.pencil.and.ellipsis" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="6of-ha-DCG">
-                                                <rect key="frame" x="10" y="2.3333333333333321" width="40" height="37.333333333333343"/>
-                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                            </imageView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="30" translatesAutoresizingMaskIntoConstraints="NO" id="sXm-iK-bgP">
+                                                <rect key="frame" x="60" y="5" width="203" height="40"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="rectangle.and.pencil.and.ellipsis" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="6of-ha-DCG">
+                                                        <rect key="frame" x="0.0" y="-0.66666666666666785" width="40" height="39.333333333333343"/>
+                                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="40" id="MVA-uz-KxB"/>
+                                                            <constraint firstAttribute="height" constant="40" id="zMY-90-I6b"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Record Expense" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7gc-LG-FmI">
+                                                        <rect key="frame" x="70" y="0.0" width="133" height="40"/>
+                                                        <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="18"/>
+                                                        <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mNL-T6-ZH8">
+                                                <rect key="frame" x="0.0" y="0.0" width="323" height="50"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain"/>
+                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" systemColor="tintColor"/>
                                         <constraints>
+                                            <constraint firstAttribute="trailing" secondItem="mNL-T6-ZH8" secondAttribute="trailing" id="FsJ-WE-Nep"/>
+                                            <constraint firstItem="mNL-T6-ZH8" firstAttribute="leading" secondItem="Na7-0C-ncz" secondAttribute="leading" id="XKB-3f-DrP"/>
+                                            <constraint firstItem="sXm-iK-bgP" firstAttribute="centerX" secondItem="Na7-0C-ncz" secondAttribute="centerX" id="YEe-wP-hCi"/>
+                                            <constraint firstAttribute="bottom" secondItem="mNL-T6-ZH8" secondAttribute="bottom" id="c6K-ew-4hB"/>
                                             <constraint firstAttribute="height" constant="50" id="hX4-Jy-kbY"/>
+                                            <constraint firstItem="mNL-T6-ZH8" firstAttribute="top" secondItem="Na7-0C-ncz" secondAttribute="top" id="plp-wO-AgK"/>
+                                            <constraint firstItem="sXm-iK-bgP" firstAttribute="centerY" secondItem="Na7-0C-ncz" secondAttribute="centerY" id="vFP-lG-5R8"/>
                                         </constraints>
                                         <userDefinedRuntimeAttributes>
                                             <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
@@ -70,20 +96,46 @@
                                     </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
                             </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Top Spending" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tu2-mu-UWM">
-                                <rect key="frame" x="52" y="455" width="114" height="30"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="TOP SPENDING" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tu2-mu-UWM">
+                                <rect key="frame" x="30.000000000000007" y="441" width="102.66666666666669" height="16.333333333333314"/>
+                                <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="14"/>
+                                <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NFu-D6-7cM">
+                                <rect key="frame" x="142.66666666666666" y="441" width="270.33333333333337" height="17"/>
+                                <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="14"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" title="NEW CATEGORY">
+                                    <imageReference key="image" image="plus" catalog="system" symbolScale="small"/>
+                                </state>
+                            </button>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Rdd-dR-xc3">
+                                <rect key="frame" x="20" y="468" width="353" height="384"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="sectionIndexBackgroundColor" systemColor="systemGray6Color"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                        <real key="value" value="10"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemGray6Color"/>
                         <constraints>
+                            <constraint firstItem="NFu-D6-7cM" firstAttribute="leading" secondItem="tu2-mu-UWM" secondAttribute="trailing" constant="10" id="0xz-5l-4nf"/>
+                            <constraint firstAttribute="bottom" secondItem="Rdd-dR-xc3" secondAttribute="bottom" id="7ac-wY-Sfu"/>
                             <constraint firstItem="N9R-xe-HJc" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="25" id="8DX-O8-ncQ"/>
+                            <constraint firstItem="NFu-D6-7cM" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" constant="20" id="93V-xf-4Mv"/>
+                            <constraint firstItem="Rdd-dR-xc3" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="ETd-Pj-MXf"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Rdd-dR-xc3" secondAttribute="trailing" constant="20" id="Kfu-7v-ZVs"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="N9R-xe-HJc" secondAttribute="trailing" constant="20" id="Q0G-f7-htc"/>
+                            <constraint firstItem="NFu-D6-7cM" firstAttribute="top" secondItem="N9R-xe-HJc" secondAttribute="bottom" constant="12" id="UL7-ys-abb"/>
+                            <constraint firstItem="Rdd-dR-xc3" firstAttribute="top" secondItem="NFu-D6-7cM" secondAttribute="bottom" constant="10" id="XEd-Qn-RdN"/>
                             <constraint firstItem="N9R-xe-HJc" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="bK1-zh-q9J"/>
+                            <constraint firstItem="tu2-mu-UWM" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="30" id="dul-qx-fV3"/>
+                            <constraint firstItem="tu2-mu-UWM" firstAttribute="top" secondItem="N9R-xe-HJc" secondAttribute="bottom" constant="12" id="iox-QH-Sm8"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="89m-EK-mOK"/>
@@ -127,6 +179,7 @@
         </scene>
     </scenes>
     <resources>
+        <image name="plus" catalog="system" width="128" height="113"/>
         <image name="rectangle.and.pencil.and.ellipsis" catalog="system" width="128" height="85"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
